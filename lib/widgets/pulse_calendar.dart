@@ -124,9 +124,11 @@ class PulseCalendar extends StatelessWidget {
                 itemCount: totalCells,
                 gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                   crossAxisCount: 7,
-                  mainAxisSpacing: 6,
+                  mainAxisSpacing: 4,
                   crossAxisSpacing: 6,
-                  childAspectRatio: 0.9,
+                  // altura fixa da célula: evita um calendário enorme
+                  // em celulares com tela de alta densidade
+                  mainAxisExtent: 42,
                 ),
                 itemBuilder: (context, index) {
                   final dayNumber = index - leading + 1;

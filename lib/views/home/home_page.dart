@@ -102,6 +102,28 @@ class _HomePageState extends State<HomePage> {
       value: SystemUiOverlayStyle.light,
       child: Scaffold(
         backgroundColor: AppColors.cream,
+        // Botão fixo no rodapé: sempre visível e clicável,
+        // independente do tamanho da tela.
+        bottomNavigationBar: Container(
+          decoration: const BoxDecoration(
+            color: AppColors.cream,
+            border: Border(
+              top: BorderSide(color: AppColors.ink, width: 2.5),
+            ),
+          ),
+          child: SafeArea(
+            top: false,
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(20, 12, 26, 14),
+              child: PunchButton(
+                label: 'Abrir ${DateHelper.formatShort(_selected)}',
+                icon: Icons.arrow_forward_rounded,
+                color: AppColors.lime,
+                onPressed: _openDay,
+              ),
+            ),
+          ),
+        ),
         body: ListenableBuilder(
           listenable: Listenable.merge([scope.auth, scope.tasks]),
           builder: (context, _) {
@@ -111,7 +133,7 @@ class _HomePageState extends State<HomePage> {
             final dayTasks = tasks.tasksFor(_selected);
 
             return SingleChildScrollView(
-              padding: const EdgeInsets.only(bottom: 32),
+              padding: const EdgeInsets.only(bottom: 24),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
@@ -139,15 +161,8 @@ class _HomePageState extends State<HomePage> {
                           onMonthChanged: (month) =>
                               setState(() => _month = month),
                         ),
-                        const SizedBox(height: 24),
-                        _DayPreview(day: _selected, tasks: dayTasks),
                         const SizedBox(height: 22),
-                        PunchButton(
-                          label: 'Abrir ${DateHelper.formatShort(_selected)}',
-                          icon: Icons.arrow_forward_rounded,
-                          color: AppColors.lime,
-                          onPressed: _openDay,
-                        ),
+                        _DayPreview(day: _selected, tasks: dayTasks),
                       ],
                     ),
                   ),
@@ -182,7 +197,7 @@ class _Header extends StatelessWidget {
       clipper: const ZigzagClipper(),
       child: Container(
         color: AppColors.night,
-        padding: EdgeInsets.fromLTRB(22, top + 18, 22, 44),
+        padding: EdgeInsets.fromLTRB(22, top + 10, 22, 34),
         child: Stack(
           clipBehavior: Clip.none,
           children: [
@@ -223,7 +238,7 @@ class _Header extends StatelessWidget {
                             style: const TextStyle(
                               color: AppColors.cream,
                               fontWeight: FontWeight.w900,
-                              fontSize: 40,
+                              fontSize: 34,
                               height: 1.05,
                               letterSpacing: -1,
                             ),
@@ -259,7 +274,7 @@ class _Header extends StatelessWidget {
                     ),
                   ],
                 ),
-                const SizedBox(height: 22),
+                const SizedBox(height: 16),
                 Row(
                   children: [
                     Expanded(
@@ -317,7 +332,7 @@ class _StatCard extends StatelessWidget {
           Text(
             '$value',
             style: const TextStyle(
-              fontSize: 30,
+              fontSize: 26,
               fontWeight: FontWeight.w900,
               color: AppColors.ink,
               height: 1.1,
