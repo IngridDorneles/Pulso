@@ -1,15 +1,15 @@
 # Em(Pulso) no seu dia e no ritmo certo
 
-Aplicativo Flutter de tarefas diárias com **login/cadastro**, **calendário** e **lista de tarefas por dia**.
+Aplicativo Flutter de tarefas diárias com login/cadastro, calendário e lista de tarefas por dia.
 
-- Toda tarefa nova começa como **pendente** (não concluída).
-- A lista mostra **primeiro as pendentes e depois as concluídas**, cada grupo em **ordem alfabética** (sem diferenciar maiúsculas/minúsculas nem acentos).
-- Tarefas podem ser **adicionadas**, **removidas** (arrastando para a esquerda ou no ✕, com opção de *desfazer*) e **marcadas/desmarcadas como concluídas** (tocando no cartão).
+- Toda tarefa nova começa como pendente (não concluída).
+- A lista mostra primeiro as pendentes e depois as concluídas, cada grupo em ordem alfabética (sem diferenciar maiúsculas/minúsculas nem acentos).
+- Tarefas podem ser adicionadas, removidas (arrastando para a esquerda ou no ✕, com opção de desfazer) e marcadas/desmarcadas como concluídas (tocando no cartão).
 - Os dados ficam salvos no aparelho (`shared_preferences`), separados por usuário. O login é mantido entre aberturas do app.
 
-## 🎨 Identidade visual
+## Identidade visual
 
-Estilo **neo-brutalista** com paleta vibrante, criado do zero para este projeto:
+Estilo neo-brutalista com paleta vibrante, criado do zero para este projeto:
 
 | Cor | Hex | Uso |
 |---|---|---|
@@ -22,7 +22,7 @@ Estilo **neo-brutalista** com paleta vibrante, criado do zero para este projeto:
 
 Elementos de assinatura: contornos grossos, sombras duras deslocadas (sem desfoque), cabeçalho com borda em "dente de serra", botões que afundam na própria sombra ao toque, fundo animado com formas geométricas na tela de login e calendário desenhado à mão (sem pacotes).
 
-## 🧱 Arquitetura (MVC + Services)
+## Arquitetura (MVC + Services)
 
 ```
 View (telas/widgets)  →  Controller (ChangeNotifier)  →  Service  →  LocalStorage
@@ -35,7 +35,7 @@ View (telas/widgets)  →  Controller (ChangeNotifier)  →  Service  →  Local
 - **Views**: telas que apenas exibem o estado e chamam os controllers.
 - **AppScope**: `InheritedWidget` que injeta os controllers na árvore.
 
-## 📁 Estrutura de pastas
+## Estrutura de pastas
 
 ```
 pulso/
@@ -89,7 +89,7 @@ pulso/
 
 As pastas `android/`, `ios/`, `web/`, `windows/`, `linux/` e `macos/` são geradas pelo `flutter create` (passo 1 abaixo).
 
-## ▶️ Como rodar
+## Como executar
 
 Requisitos: Flutter 3.22 ou superior.
 
@@ -107,26 +107,26 @@ flutter test        # roda os testes
 flutter run
 ```
 
-## 🧭 Fluxo do app
+## Fluxo do app
 
-1. **Cadastro**: nome, e-mail, senha e confirmação → volta para o login com o e-mail preenchido.
+1. **Cadastro**: nome, e-mail, senha e confirmação. E ai volta para o login com o e-mail preenchido.
 <img width="923" height="913" alt="image" src="https://github.com/user-attachments/assets/6c743331-3ec7-43b4-8862-b40e09be17d4" />
 
 2. **Login**: e-mail e senha → tela inicial.
 <img width="926" height="915" alt="image" src="https://github.com/user-attachments/assets/03c675ed-a56d-4bcf-bc88-62c6e1b329b5" />
 
-3. **Calendário**: mostra "Bem-vindo(a), Nome!" e o total de tarefas. Bolinhas magenta = dia com pendentes; ciano = dia com concluídas. Troque o mês pelas setas ou arrastando para os lados.
+3. **Calendário**: mostra "Bem-vindo(a), Nome!" e o total de tarefas. Bolinhas: Rosa = dia com pendentes; Azul = dia com concluídas. Troque o mês pelas setas ou arrastando para os lados.
 <img width="923" height="911" alt="image" src="https://github.com/user-attachments/assets/ef67aa40-7fdd-4d52-8008-1a0c5dc23948" />
 <img width="927" height="911" alt="image" src="https://github.com/user-attachments/assets/81bbcd0e-d76b-434c-a764-aa7ddc1f7884" />
 
 4. Toque em um dia para selecionar (toque de novo, ou em **ABRIR**, para ver a lista).
 <img width="919" height="911" alt="image" src="https://github.com/user-attachments/assets/ad7ac772-a0a0-4dc3-8da3-c6ed4a90870c" />
 
-5. **Lista do dia**: botão **NOVA TAREFA**, toque no cartão para concluir, arraste para a esquerda ou toque no ✕ para remover. As setas no topo navegam entre os dias.
+5. **Lista do dia**: botão NOVA TAREFA, toque no cartão para concluir, arraste para a esquerda ou toque no ✕ para remover. As setas no topo navegam entre os dias.
 <img width="919" height="916" alt="image" src="https://github.com/user-attachments/assets/55e3b9a9-a652-46d5-9743-a9c64e066d55" />
 <img width="918" height="904" alt="image" src="https://github.com/user-attachments/assets/4d931875-7c55-48f7-b162-c88116044dd5" />
 
 
-## 🔥 Sobre o Firebase
+## Sobre o Firebase
 
 O enunciado não exige Firebase funcionando. Por isso a persistência é local, mas isolada na camada `services/`: para migrar, basta criar versões de `AuthService` e `TaskService` usando `firebase_auth` e `cloud_firestore` com os mesmos métodos.
