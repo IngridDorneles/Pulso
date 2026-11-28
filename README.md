@@ -119,8 +119,9 @@ flutter run
 ## Fluxo do app
 
 1. **Cadastro**: nome, e-mail, senha e confirmação. E ai volta para o login com o e-mail preenchido.
-<img width="923" height="913" alt="image" src="https://github.com/user-attachments/assets/6c743331-3ec7-43b4-8862-b40e09be17d4" />
 <img width="1080" height="2400" alt="image" src="https://github.com/user-attachments/assets/5f591a0d-82c9-4e62-bb29-474bddc8ab22" />
+
+[print realizado via Android Studio]
 
 2. **Login**: e-mail e senha → tela inicial.
 <img width="926" height="915" alt="image" src="https://github.com/user-attachments/assets/03c675ed-a56d-4bcf-bc88-62c6e1b329b5" />
