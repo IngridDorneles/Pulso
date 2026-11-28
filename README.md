@@ -1,4 +1,4 @@
-# pulso. ⚡ — seu dia, no ritmo certo
+# Em(Pulso) no seu dia e no ritmo certo
 
 Aplicativo Flutter de tarefas diárias com **login/cadastro**, **calendário** e **lista de tarefas por dia**.
 
