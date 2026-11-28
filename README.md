@@ -1,5 +1,8 @@
 # Em(Pulso) no seu dia e no ritmo certo
 
+Pulso, o aplicativo mobile criado para dar um em(pulso) no seu dia! 
+_________
+
 Aplicativo Flutter de tarefas diárias com login/cadastro, calendário e lista de tarefas por dia.
 
 - Toda tarefa nova começa como pendente (não concluída).
