@@ -1,6 +1,8 @@
 # Em(Pulso) no seu dia e no ritmo certo
 
 Pulso, o aplicativo mobile criado para dar um em(pulso) no seu dia! 
+<img width="1536" height="1024" alt="Logo Pulso com Energia Neon" src="https://github.com/user-attachments/assets/ef55b252-8843-4b96-911e-e5a7a81d9de8" />
+
 _________
 
 Aplicativo Flutter de tarefas diárias com login/cadastro, calendário e lista de tarefas por dia.
