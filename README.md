@@ -14,10 +14,10 @@ Estilo neo-brutalista com paleta vibrante, criado do zero para este projeto:
 | Cor | Hex | Uso |
 |---|---|---|
 | Creme | `#FFF4E6` | fundo |
-| Noite violeta | `#1C0B40` | cabeçalhos |
-| Magenta | `#FF2E93` | dia selecionado, pendentes |
-| Lima | `#C6FF3D` | botões principais, hoje |
-| Ciano | `#2EE6FF` | concluídas |
+| Noite violeta (Roxo) | `#1C0B40` | cabeçalhos |
+| Magenta (Rosa) | `#FF2E93` | dia selecionado, pendentes |
+| Lima (Verde) | `#C6FF3D` | botões principais, hoje |
+| Ciano (azul) | `#2EE6FF` | concluídas |
 | Tangerina | `#FF8A00` | remoção |
 
 Elementos de assinatura: contornos grossos, sombras duras deslocadas (sem desfoque), cabeçalho com borda em "dente de serra", botões que afundam na própria sombra ao toque, fundo animado com formas geométricas na tela de login e calendário desenhado à mão (sem pacotes).
