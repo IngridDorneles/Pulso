@@ -1,0 +1,120 @@
+# pulso. ⚡ — seu dia, no ritmo certo
+
+Aplicativo Flutter de tarefas diárias com **login/cadastro**, **calendário** e **lista de tarefas por dia**.
+
+- Toda tarefa nova começa como **pendente** (não concluída).
+- A lista mostra **primeiro as pendentes e depois as concluídas**, cada grupo em **ordem alfabética** (sem diferenciar maiúsculas/minúsculas nem acentos).
+- Tarefas podem ser **adicionadas**, **removidas** (arrastando para a esquerda ou no ✕, com opção de *desfazer*) e **marcadas/desmarcadas como concluídas** (tocando no cartão).
+- Os dados ficam salvos no aparelho (`shared_preferences`), separados por usuário. O login é mantido entre aberturas do app.
+
+## 🎨 Identidade visual
+
+Estilo **neo-brutalista** com paleta vibrante, criado do zero para este projeto:
+
+| Cor | Hex | Uso |
+|---|---|---|
+| Creme | `#FFF4E6` | fundo |
+| Noite violeta | `#1C0B40` | cabeçalhos |
+| Magenta | `#FF2E93` | dia selecionado, pendentes |
+| Lima | `#C6FF3D` | botões principais, hoje |
+| Ciano | `#2EE6FF` | concluídas |
+| Tangerina | `#FF8A00` | remoção |
+
+Elementos de assinatura: contornos grossos, sombras duras deslocadas (sem desfoque), cabeçalho com borda em "dente de serra", botões que afundam na própria sombra ao toque, fundo animado com formas geométricas na tela de login e calendário desenhado à mão (sem pacotes).
+
+## 🧱 Arquitetura (MVC + Services)
+
+```
+View (telas/widgets)  →  Controller (ChangeNotifier)  →  Service  →  LocalStorage
+        ↑______________________ notifyListeners ______________|
+```
+
+- **Models**: dados puros (`UserModel`, `TaskModel`) com `toMap/fromMap`.
+- **Services**: acesso aos dados (`AuthService`, `TaskService`, `LocalStorageService`). Para trocar por Firebase, basta reimplementar os services — as telas não mudam.
+- **Controllers**: regras e estado (`AuthController`, `TaskController`).
+- **Views**: telas que apenas exibem o estado e chamam os controllers.
+- **AppScope**: `InheritedWidget` que injeta os controllers na árvore.
+
+## 📁 Estrutura de pastas
+
+```
+pulso/
+├── pubspec.yaml                      # dependências do projeto
+├── analysis_options.yaml             # regras de lint
+├── README.md
+├── .gitignore
+├── lib/
+│   ├── main.dart                     # ponto de entrada: cria services e controllers
+│   ├── app.dart                      # MaterialApp + AuthGate (login x calendário)
+│   ├── core/
+│   │   ├── app_scope.dart            # injeção dos controllers
+│   │   ├── theme/
+│   │   │   ├── app_colors.dart       # paleta
+│   │   │   └── app_theme.dart        # ThemeData
+│   │   └── utils/
+│   │       ├── date_helper.dart      # datas em português
+│   │       ├── task_sorter.dart      # REGRA: pendentes → concluídas, A–Z
+│   │       ├── text_utils.dart       # normalização (acentos/maiúsculas)
+│   │       └── validators.dart       # validação dos formulários
+│   ├── models/
+│   │   ├── task_model.dart
+│   │   └── user_model.dart
+│   ├── services/
+│   │   ├── local_storage_service.dart
+│   │   ├── auth_service.dart
+│   │   └── task_service.dart
+│   ├── controllers/
+│   │   ├── auth_controller.dart
+│   │   └── task_controller.dart
+│   ├── views/
+│   │   ├── auth/auth_page.dart       # Login + Cadastro
+│   │   ├── home/home_page.dart       # Boas-vindas + RA + calendário
+│   │   └── tasks/tasks_page.dart     # Lista de tarefas do dia
+│   └── widgets/
+│       ├── add_task_sheet.dart       # folha "Nova tarefa"
+│       ├── blob_background.dart      # fundo animado do login
+│       ├── brutal_box.dart           # caixa com contorno + sombra dura
+│       ├── ink_field.dart            # campo de texto estilizado
+│       ├── pulse_calendar.dart       # calendário feito do zero
+│       ├── punch_button.dart         # botão que afunda ao toque
+│       ├── task_tile.dart            # cartão de tarefa
+│       └── zigzag_clipper.dart       # borda dente de serra
+└── test/
+    ├── auth_service_test.dart
+    ├── task_controller_test.dart
+    ├── task_sorter_test.dart
+    ├── validators_test.dart
+    └── widget_test.dart
+```
+
+As pastas `android/`, `ios/`, `web/`, `windows/`, `linux/` e `macos/` são geradas pelo `flutter create` (passo 1 abaixo).
+
+## ▶️ Como rodar
+
+Requisitos: Flutter 3.22 ou superior.
+
+```bash
+# 1. Gere as pastas de plataforma (o nome precisa ser "pulso")
+flutter create pulso
+cd pulso
+
+# 2. Copie por cima os arquivos deste repositório (lib/, test/, pubspec.yaml,
+#    analysis_options.yaml, README.md, .gitignore), substituindo os existentes.
+
+# 3. Instale as dependências e rode
+flutter pub get
+flutter test        # roda os testes
+flutter run
+```
+
+## 🧭 Fluxo do app
+
+1. **Cadastro**: nome, RA, e-mail, senha e confirmação → volta para o login com o e-mail preenchido.
+2. **Login**: e-mail e senha → tela inicial.
+3. **Calendário**: mostra "Bem-vindo(a), Nome!", o RA e o total de tarefas. Bolinhas magenta = dia com pendentes; ciano = dia com concluídas. Troque o mês pelas setas ou arrastando para os lados.
+4. Toque em um dia para selecionar (toque de novo, ou em **ABRIR**, para ver a lista).
+5. **Lista do dia**: botão **NOVA TAREFA**, toque no cartão para concluir, arraste para a esquerda ou toque no ✕ para remover. As setas no topo navegam entre os dias.
+
+## 🔥 Sobre o Firebase
+
+O enunciado não exige Firebase funcionando. Por isso a persistência é local, mas isolada na camada `services/`: para migrar, basta criar versões de `AuthService` e `TaskService` usando `firebase_auth` e `cloud_firestore` com os mesmos métodos.
