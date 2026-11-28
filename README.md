@@ -5,6 +5,16 @@ Pulso, o aplicativo mobile criado para dar um em(pulso) no seu dia-a-dia!
 
 <img width="1536" height="1024" alt="Logo Pulso com Energia Neon" src="https://github.com/user-attachments/assets/ef55b252-8843-4b96-911e-e5a7a81d9de8" />
 
+<div style="display: flex; align-items: center; gap: 24px; padding: 28px 32px; background: #1C0B40; border: 3px solid #0E0620; border-radius: 24px; box-shadow: 8px 8px 0 #C6FF3D">
+        <div style="width: 104px; height: 104px; box-sizing: border-box; background: #FF2E93; border: 4px solid #0E0620; border-radius: 28px; box-shadow: 5px 5px 0 #C6FF3D; display: flex; align-items: center; justify-content: center">
+          <svg aria-hidden="true" width="76" height="76" viewBox="0 0 100 100" fill="none">
+            <path d="M8 54 H28 L36 36 L46 72 L54 48 H62 L71 60 L90 32" stroke="#FFF4E6" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"></path>
+            <circle cx="90" cy="32" r="7" fill="#C6FF3D" stroke="#0E0620" stroke-width="3"></circle>
+          </svg>
+        </div>
+        <p style="margin: 0; font-size: 92px; line-height: 0.9; font-weight: 700; letter-spacing: -5px; color: #FFF4E6">pulso<span style="color: #C6FF3D">.</span></p>
+      </div>
+
 _________
 
 Aplicativo Flutter de tarefas diárias com login/cadastro, calendário e lista de tarefas por dia.
