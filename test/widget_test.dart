@@ -26,7 +26,7 @@ void main() {
 
     expect(find.text('Crie sua conta'), findsOneWidget);
     expect(find.text('NOME COMPLETO'), findsOneWidget);
-    expect(find.text('MEU RA'), findsOneWidget);
-    expect(find.byType(TextFormField), findsNWidgets(5));
+    expect(find.text('MEU RA'), findsNothing);
+    expect(find.byType(TextFormField), findsNWidgets(4));
   });
 }

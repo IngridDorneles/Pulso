@@ -23,7 +23,6 @@ class _AuthPageState extends State<AuthPage> {
   bool _submitted = false;
 
   final _name = TextEditingController();
-  final _ra = TextEditingController();
   final _email = TextEditingController();
   final _password = TextEditingController();
   final _confirm = TextEditingController();
@@ -31,7 +30,6 @@ class _AuthPageState extends State<AuthPage> {
   @override
   void dispose() {
     _name.dispose();
-    _ra.dispose();
     _email.dispose();
     _password.dispose();
     _confirm.dispose();
@@ -75,7 +73,6 @@ class _AuthPageState extends State<AuthPage> {
 
     final error = await scope.auth.register(
       name: _name.text,
-      ra: _ra.text,
       email: _email.text,
       password: _password.text,
     );
@@ -185,20 +182,6 @@ class _AuthPageState extends State<AuthPage> {
                   validator: Validators.name,
                   textCapitalization: TextCapitalization.words,
                   textInputAction: TextInputAction.next,
-                ),
-                gap,
-                InkField(
-                  controller: _ra,
-                  label: 'Meu RA',
-                  hint: 'Somente números',
-                  icon: Icons.badge_rounded,
-                  validator: Validators.ra,
-                  keyboardType: TextInputType.number,
-                  textInputAction: TextInputAction.next,
-                  inputFormatters: [
-                    FilteringTextInputFormatter.digitsOnly,
-                    LengthLimitingTextInputFormatter(12),
-                  ],
                 ),
                 gap,
               ],

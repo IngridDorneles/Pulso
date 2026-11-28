@@ -26,14 +26,12 @@ class AuthController extends ChangeNotifier {
   /// Retorna `null` em caso de sucesso ou a mensagem de erro.
   Future<String?> register({
     required String name,
-    required String ra,
     required String email,
     required String password,
   }) =>
       _run(() async {
         await _service.register(
           name: name,
-          ra: ra,
           email: email,
           password: password,
         );

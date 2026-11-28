@@ -68,7 +68,7 @@ pulso/
 │   │   └── task_controller.dart
 │   ├── views/
 │   │   ├── auth/auth_page.dart       # Login + Cadastro
-│   │   ├── home/home_page.dart       # Boas-vindas + RA + calendário
+│   │   ├── home/home_page.dart       # Boas-vindas + calendário
 │   │   └── tasks/tasks_page.dart     # Lista de tarefas do dia
 │   └── widgets/
 │       ├── add_task_sheet.dart       # folha "Nova tarefa"
@@ -109,9 +109,9 @@ flutter run
 
 ## 🧭 Fluxo do app
 
-1. **Cadastro**: nome, RA, e-mail, senha e confirmação → volta para o login com o e-mail preenchido.
+1. **Cadastro**: nome, e-mail, senha e confirmação → volta para o login com o e-mail preenchido.
 2. **Login**: e-mail e senha → tela inicial.
-3. **Calendário**: mostra "Bem-vindo(a), Nome!", o RA e o total de tarefas. Bolinhas magenta = dia com pendentes; ciano = dia com concluídas. Troque o mês pelas setas ou arrastando para os lados.
+3. **Calendário**: mostra "Bem-vindo(a), Nome!" e o total de tarefas. Bolinhas magenta = dia com pendentes; ciano = dia com concluídas. Troque o mês pelas setas ou arrastando para os lados.
 4. Toque em um dia para selecionar (toque de novo, ou em **ABRIR**, para ver a lista).
 5. **Lista do dia**: botão **NOVA TAREFA**, toque no cartão para concluir, arraste para a esquerda ou toque no ✕ para remover. As setas no topo navegam entre os dias.
 

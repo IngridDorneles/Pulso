@@ -13,10 +13,9 @@ void main() {
     expect(Validators.password('123456'), isNull);
   });
 
-  test('RA', () {
-    expect(Validators.ra(''), isNotNull);
-    expect(Validators.ra('12a4'), isNotNull);
-    expect(Validators.ra('5555555'), isNull);
+  test('nome', () {
+    expect(Validators.name(' '), isNotNull);
+    expect(Validators.name('Mateus'), isNull);
   });
 
   test('título da tarefa', () {

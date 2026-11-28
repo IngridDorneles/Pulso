@@ -15,7 +15,6 @@ void main() {
 
   Future<void> registerMateus() => service.register(
         name: 'Mateus Silva',
-        ra: '5555555',
         email: 'Mateus@Email.com',
         password: '123456',
       );
@@ -30,7 +29,7 @@ void main() {
     );
 
     expect(user.firstName, 'Mateus');
-    expect(user.ra, '5555555');
+    expect(user.name, 'Mateus Silva');
     expect(service.currentUser()?.email, 'mateus@email.com');
   });
 

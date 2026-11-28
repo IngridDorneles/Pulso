@@ -35,7 +35,6 @@ class AuthService {
 
   Future<UserModel> register({
     required String name,
-    required String ra,
     required String email,
     required String password,
   }) async {
@@ -48,7 +47,6 @@ class AuthService {
 
     final user = UserModel(
       name: name.trim(),
-      ra: ra.trim(),
       email: normalizedEmail,
       passwordHash: hashPassword(normalizedEmail, password),
     );

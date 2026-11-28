@@ -3,19 +3,11 @@ class Validators {
   Validators._();
 
   static final RegExp _emailRegex = RegExp(r'^[\w.+-]+@[\w-]+(\.[\w-]+)+$');
-  static final RegExp _raRegex = RegExp(r'^\d{4,12}$');
 
   static String? name(String? value) {
     if (value == null || value.trim().length < 2) {
       return 'Informe seu nome';
     }
-    return null;
-  }
-
-  static String? ra(String? value) {
-    final text = value?.trim() ?? '';
-    if (text.isEmpty) return 'Informe seu RA';
-    if (!_raRegex.hasMatch(text)) return 'O RA deve ter de 4 a 12 números';
     return null;
   }
 

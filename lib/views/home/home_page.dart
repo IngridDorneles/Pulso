@@ -259,24 +259,6 @@ class _Header extends StatelessWidget {
                     ),
                   ],
                 ),
-                const SizedBox(height: 14),
-                Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
-                  decoration: BoxDecoration(
-                    color: AppColors.lime,
-                    borderRadius: BorderRadius.circular(30),
-                    border: Border.all(color: AppColors.ink, width: 2),
-                  ),
-                  child: Text(
-                    'MEU RA  •  ${user.ra}',
-                    style: const TextStyle(
-                      color: AppColors.ink,
-                      fontWeight: FontWeight.w900,
-                      letterSpacing: 1,
-                    ),
-                  ),
-                ),
                 const SizedBox(height: 22),
                 Row(
                   children: [
