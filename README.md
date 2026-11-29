@@ -124,20 +124,28 @@ flutter run
 [print realizado via Android Studio]
 
 2. **Login**: e-mail e senha → tela inicial.
-<img width="926" height="915" alt="image" src="https://github.com/user-attachments/assets/03c675ed-a56d-4bcf-bc88-62c6e1b329b5" />
+<img width="1080" height="2400" alt="image" src="https://github.com/user-attachments/assets/134e7def-bd0f-4c07-8517-62c190b32792" />
+[print realizado via Android Studio]
 
-3. **Calendário**: mostra "Bem-vindo(a), Nome!" e o total de tarefas. Bolinhas: Rosa = dia com pendentes; Azul = dia com concluídas. Troque o mês pelas setas ou arrastando para os lados.
-<img width="923" height="911" alt="image" src="https://github.com/user-attachments/assets/ef67aa40-7fdd-4d52-8008-1a0c5dc23948" />
-<img width="927" height="911" alt="image" src="https://github.com/user-attachments/assets/81bbcd0e-d76b-434c-a764-aa7ddc1f7884" />
+3. **Calendário**: mostra "Bem-vindo(a), Nome!" e o total de tarefas. Bolinhas: Magenta (Rosa) = dia com pendentes; Ciano (azul) = dia com concluídas. Troque o mês pelas setas ou arrastando para os lados.
+<img width="1080" height="2400" alt="image" src="https://github.com/user-attachments/assets/6a137393-0b78-4d28-a28c-3f5e643d7895" />
+[print realizado via Android Studio]
 
-4. Toque em um dia para selecionar (toque de novo, ou em **ABRIR**, para ver a lista).
-<img width="919" height="911" alt="image" src="https://github.com/user-attachments/assets/ad7ac772-a0a0-4dc3-8da3-c6ed4a90870c" />
+5. Toque em um dia para selecionar (toque de novo, ou em **ABRIR**, para ver a lista).
+<img width="1080" height="2400" alt="image" src="https://github.com/user-attachments/assets/cd580df8-d178-495a-ae42-518a3a12b425" />
+[print realizado via Android Studio]
 
-5. **Lista do dia**: botão NOVA TAREFA, toque no cartão para concluir, arraste para a esquerda ou toque no ✕ para remover. As setas no topo navegam entre os dias.
-<img width="919" height="916" alt="image" src="https://github.com/user-attachments/assets/55e3b9a9-a652-46d5-9743-a9c64e066d55" />
-<img width="918" height="904" alt="image" src="https://github.com/user-attachments/assets/4d931875-7c55-48f7-b162-c88116044dd5" />
+6. **Lista do dia**: botão NOVA TAREFA, toque no cartão para concluir, arraste para a esquerda ou toque no ✕ para remover. As setas no topo navegam entre os dias.
+<img width="1080" height="2400" alt="image" src="https://github.com/user-attachments/assets/0d0350c0-03f1-4c01-b409-6d94896229a5" />
+<img width="1080" height="2400" alt="image" src="https://github.com/user-attachments/assets/91471c18-6ed7-4cdf-9b10-273b2360e03f" />
+<img width="1080" height="2400" alt="image" src="https://github.com/user-attachments/assets/ca1f0d8a-f609-4f26-88fd-96c773682291" />
+[print realizado via Android Studio]
 
 
 ## Sobre o Firebase
 
 O enunciado não exige Firebase funcionando. Por isso a persistência é local, mas isolada na camada `services/`: para migrar, basta criar versões de `AuthService` e `TaskService` usando `firebase_auth` e `cloud_firestore` com os mesmos métodos.
+
+## Testes realizados via Android Studio
+<img width="953" height="1028" alt="image" src="https://github.com/user-attachments/assets/cec14aab-8c9d-4612-a9e5-1fe73c68e399" />
+
